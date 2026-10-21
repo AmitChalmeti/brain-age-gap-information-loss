@@ -22,7 +22,14 @@ cross-validation folds:
 ## Repository contents
 
 ```
-bag_pipeline.py            full analysis: age models, in-fold BAG, three-arm comparison, stats, SHAP
+run_analysis.py            command-line entry point (all options below)
+bag/
+  config.py                default settings; arm and comparison definitions
+  data.py                  loading the .mat/.csv data; fixed feature transforms
+  models.py                model specifications, hyperparameter grids, tuning
+  folds.py                 one (repeat, outer fold) job: age models, in-fold BAG, three arms
+  stats.py                 corrected repeated k-fold t-test, TOST, BH-FDR, bootstrap, grouping
+  report.py                aggregation across repeats, CSV outputs, importance summaries
 figures/
   make_cv_schematic.py     Figure 1 – nested cross-validation / BAG schematic
   make_forest_fig.py       Figure 2 – forest plot of all 36 comparisons
@@ -44,11 +51,11 @@ CSV input is also supported (`--data file.csv`; edit the column names in `CONFIG
 ## Running the analysis
 
 ```bash
-python bag_pipeline.py                      # primary analysis: 20 repeats, BAG from random forest
-python bag_pipeline.py --repeats 5          # quicker run
-python bag_pipeline.py --bag-model ridge    # sensitivity analysis: BAG from ridge regression
-python bag_pipeline.py --quick              # smoke test (tiny grids, 2 repeats)
-python bag_pipeline.py --aggregate-only     # rebuild summaries from saved fold checkpoints
+python run_analysis.py                      # primary analysis: 20 repeats, BAG from random forest
+python run_analysis.py --repeats 5          # quicker run
+python run_analysis.py --bag-model ridge    # sensitivity analysis: BAG from ridge regression
+python run_analysis.py --quick              # smoke test (tiny grids, 2 repeats)
+python run_analysis.py --aggregate-only     # rebuild summaries from saved fold checkpoints
 ```
 
 - Work is split into one job per (repeat × outer fold) and spread over all CPU cores.
@@ -56,9 +63,16 @@ python bag_pipeline.py --aggregate-only     # rebuild summaries from saved fold 
 - **Delete `results/folds/` before re-running with changed settings** — checkpoints do not
   record the settings that produced them.
 - Runtime: ~23 min per fold per core; 20 repeats (200 folds) take ~5 h on a 12-core laptop.
-  `caffeinate -i python bag_pipeline.py` keeps a Mac awake.
+  `caffeinate -i python run_analysis.py` keeps a Mac awake.
 - Results are exactly reproducible (seed = 2026 + repeat index).
 - Cluster use: `--repeat $SLURM_ARRAY_TASK_ID` runs one repeat; then `--aggregate-only`.
+
+## Versions
+
+The tag `v1.0-analysis` marks the single-file script (`bag_pipeline.py`) that produced the
+reported results. The current package layout was refactored from it and verified to reproduce
+those results exactly: rebuilding all summaries from the original 200 fold checkpoints gives
+byte-identical output files, and fresh runs give identical fold checkpoints.
 
 ## Method summary
 

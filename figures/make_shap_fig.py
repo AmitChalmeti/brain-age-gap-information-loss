@@ -17,7 +17,8 @@ import numpy as np
 import shap
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import bag_pipeline as bp  # noqa: E402
+from bag.config import CONFIG  # noqa: E402
+from bag.data import load_data  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", default="data/Amit_red.mat")
@@ -27,9 +28,9 @@ ap.add_argument("--folds", type=int, default=10)
 ap.add_argument("--out", default="figures/output")
 a = ap.parse_args()
 
-cfg = dict(bp.CONFIG)
+cfg = dict(CONFIG)
 cfg["data_path"] = a.data
-D = bp.load_data(cfg)                       # same feature set and transforms as the pipeline
+D = load_data(cfg)                       # same feature set and transforms as the pipeline
 X, feats = D["X"], D["feats"]
 n, p = X.shape
 S = np.zeros((a.repeats, n, p))
@@ -52,7 +53,8 @@ def pretty(f):
 
 plt.figure()
 shap.summary_plot(S.mean(0), X, feature_names=[pretty(f) for f in feats],
-                  max_display=15, show=False, plot_size=(7.5, 6.2))
+                  max_display=15, show=False, plot_size=(7.5, 6.2),
+                  rng=np.random.default_rng(0))   # fixed seed: SHAP shuffles point order
 plt.gca().set_xlabel("SHAP value (effect on predicted age, years)", fontsize=10)
 plt.tight_layout()
 os.makedirs(a.out, exist_ok=True)
