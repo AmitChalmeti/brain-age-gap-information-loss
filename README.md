@@ -54,6 +54,7 @@ CSV input is also supported (`--data file.csv`; edit the column names in `CONFIG
 python run_analysis.py                      # primary analysis: 20 repeats, BAG from random forest
 python run_analysis.py --repeats 5          # quicker run
 python run_analysis.py --bag-model ridge    # sensitivity analysis: BAG from ridge regression
+python run_analysis.py --config configs/covariates.json --out results_covariates   # sensitivity analysis: adjust for sex and education
 python run_analysis.py --quick              # smoke test (tiny grids, 2 repeats)
 python run_analysis.py --aggregate-only     # rebuild summaries from saved fold checkpoints
 ```
