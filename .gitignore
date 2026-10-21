@@ -1,0 +1,33 @@
+# --- Data: private, unpublished. Never commit. ---
+data/
+*.mat
+*.nii
+*.nii.gz
+
+# --- Results contain subject-level values (IDs, ages, predictions). Never commit. ---
+results*/
+bag_results*/
+*.pkl
+*.csv
+*.npz
+
+# --- Generated figures ---
+figures/output/
+
+# --- Manuscript (kept outside the repository for now) ---
+*.tex
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+paper/
+
+# --- Environments and system files ---
+bag_env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
