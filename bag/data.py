@@ -6,8 +6,12 @@ import pandas as pd
 
 
 def read_mat(path):
-    """.mat export -> DataFrame. uNP columns follow task_label order:
-    memory (LM, WO, PA), reasoning (MR, LS, PF), speed (DS, LC, PC), vocabulary."""
+    """.mat export -> DataFrame.
+
+    uNP holds the four out-of-scanner neuropsychological domain scores, in the
+    order [memory, reasoning, speed, vocabulary], computed as in Stern, Varangis &
+    Habeck (2021, NeuroImage 232:117875). They are not the in-scanner RANN task
+    scores, which the export stores separately as uZ (not used here)."""
     from scipy.io import loadmat
     m = loadmat(path, squeeze_me=True)
     labels = [str(l).strip() for l in m["uStruct_label"]]

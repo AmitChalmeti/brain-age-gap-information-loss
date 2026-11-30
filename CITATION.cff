@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Information Loss in Brain-Age Gap Estimation: analysis code"
+type: software
+authors:
+  - family-names: Chalmeti
+    given-names: Amit
+    orcid: "https://orcid.org/0009-0003-4803-3215"
+    affiliation: "Taub Institute for Research on Alzheimer's Disease and the Aging Brain, Columbia University"
+  - family-names: Habeck
+    given-names: Christian
+    orcid: "https://orcid.org/0000-0001-9961-7446"
+    affiliation: "Taub Institute for Research on Alzheimer's Disease and the Aging Brain, Columbia University"
+repository-code: "https://github.com/AmitChalmeti/brain-age-gap-information-loss"
+license: MIT
+keywords:
+  - brain age
+  - brain-age gap
+  - cognitive aging
+  - structural MRI
+  - nested cross-validation
+abstract: >-
+  Analysis code for a study of whether the bias-corrected brain-age gap (BAG)
+  adds information about cognition beyond chronological age or beyond the
+  structural MRI it is derived from. Implements repeated nested cross-validation
+  with in-fold bias correction, a three-arm comparison (MRI, MRI + age,
+  MRI + BAG) across four cognitive domains and three model classes, corrected
+  repeated k-fold t-tests with TOST equivalence testing, and SHAP and
+  permutation importance for the age model.

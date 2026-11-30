@@ -14,8 +14,10 @@ cross-validation folds:
 | 2. MRI + Age | structural features + chronological age |
 | 3. MRI + BAG | structural features + bias-corrected BAG |
 
-> **Data are not included.** The dataset is private and unpublished. This repository
-> contains code only; no participant-level data or results are stored here.
+> **Data are not included.** The analysis uses baseline data from the Reference Ability
+> Neural Network (RANN) study (Stern et al., 2014, *NeuroImage* 103:139–151), which are
+> available from the Stern laboratory at Columbia University under a Data Use Agreement.
+> This repository contains code only; no participant-level data or results are stored here.
 
 ---
 
@@ -30,6 +32,8 @@ bag/
   folds.py                 one (repeat, outer fold) job: age models, in-fold BAG, three arms
   stats.py                 corrected repeated k-fold t-test, TOST, BH-FDR, bootstrap, grouping
   report.py                aggregation across repeats, CSV outputs, importance summaries
+configs/
+  covariates.json          sensitivity analysis: sex and education added to all arms
 figures/
   make_cv_schematic.py     Figure 1 – nested cross-validation / BAG schematic
   make_forest_fig.py       Figure 2 – forest plot of all 36 comparisons
@@ -47,6 +51,10 @@ pip install -r requirements.txt
 
 Place the data file at `data/Amit_red.mat` (or pass `--data /path/to/file.mat`).
 CSV input is also supported (`--data file.csv`; edit the column names in `CONFIG`).
+
+The cognitive outcomes are the four out-of-scanner neuropsychological domain scores
+(`uNP`: memory, reasoning, speed, vocabulary), computed as in Stern, Varangis & Habeck
+(2021, *NeuroImage* 232:117875). They are not the in-scanner RANN task scores.
 
 ## Running the analysis
 
@@ -119,7 +127,12 @@ Figures are written to `figures/output/`.
 
 ## Citation
 
-Manuscript in preparation. Please contact the authors before using this code.
+If you use this code, please cite it using the metadata in `CITATION.cff` (GitHub's
+"Cite this repository" button) and the accompanying manuscript once published.
+
+## License
+
+MIT License. See `LICENSE`.
 
 ## Contact
 
